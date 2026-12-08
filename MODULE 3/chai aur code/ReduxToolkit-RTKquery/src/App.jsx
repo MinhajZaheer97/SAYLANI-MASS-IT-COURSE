@@ -6,23 +6,23 @@ import { addTodo } from './features/todoSlice'
 const App = () => {
     const [AddTodoBtn] = useState("add todo")
     const todos = useSelector((state)=> state.todos.todos)
-    const ref = useRef()
+    const inputref = useRef()
     const dispatch = useDispatch()
 
     function handleSubmit(e){
         e.preventDefault()
         dispatch(addTodo(
             {
-            title : ref.current.value,
+            title : inputref.current.value,
             status: "false"
             }
         ))
-        ref.current.value = ""
+        inputref.current.value = ""
     }
   return (
     <div>
         <form onSubmit={handleSubmit}>
-            <input type="text" ref={ref} placeholder='enter' />
+            <input type="text" ref={inputref} placeholder='enter' />
             <button type='submit'>{AddTodoBtn}</button>
         </form>
 
